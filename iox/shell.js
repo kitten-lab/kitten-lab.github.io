@@ -140,9 +140,8 @@
   }
 
   /* Case-file copy. Resume sentences and public-page sentences are quoted.
-     The longer cards (RSD, GCP, ENV) stay the essays. These files do not
-     restate them. The approved draft at case-drafts-2026-11-25.md was not
-     on this machine, so Rosedoc does not pretend to be that draft. */
+     The longer cards stay the essays. RoseDoc’s brief and spec are her
+     25 Nov wording, kept as she wrote it. */
   var CASE_FILES = {
     art: {
       checks: ["The resume states the result and that she designed and owned the pipeline. It does not describe the steps inside it. This file does not invent them."],
@@ -239,27 +238,23 @@
       see: ["gcp", "dxe", "rdm"]
     },
     rdm: {
-      checks: ["The approved draft file case-drafts-2026-11-25.md was not on this machine. It is the four-beat she already liked (Standard, What I wanted, First version, Rosedoc) and the Cabinets see-also. This file does not invent that wording. The longer card is a separate draft of the folder shape, and it is marked there."],
+      stack: true,
       beats: [
-        ["The usual way", "Her note: agents made too many jumps across metadata stored in separate folders and missed data."],
-        ["What was stuck", "Scattered metadata. The page was in one place. The notes about the page were in another. A jump between them dropped the data."],
-        ["Her version", "“I built RoseDoc, a bundle format that keeps metadata with the document.” The resume line is the same claim: a bundle format, like docx, that keeps metadata with the document."],
-        ["What it shows", "The unit an agent is asked to use can be one object. Copy it and the metadata comes too. Cabinets are the views on that object. The longer card is linked below, not rewritten here."]
+        ["Standard", "one file, one voice, one date. Side thoughts either change the original (and its written date) or drift away and never connect back."],
+        ["What I wanted", "several mindsets (librarian, detective, archivist) considering one document, each with its own notes, all easy to see."],
+        ["First version", "each mindset saved its notes as a separate file in its own cabinet folder. The front end showed them well, but AI agents had to check six places."],
+        ["Rosedoc", "a packed folder with the writing untouched and every mindset's notes, tags and side thoughts beside it, readable by people and agents."]
       ],
-      log: [
-        ["Her note", "Build RoseDoc so metadata stays with the document, after agents missed data stored in separate folders. The sources do not record an earlier format that was kept or dropped."]
-      ],
-      spec: [
-        ["For", "A document and the metadata about it, kept together the way a docx is one file."],
-        ["Known", "That is the whole public claim. The folder names are not restated here."],
-        ["See", "The Rosedoc card for the longer draft. Cabinets and DATBOX for the views."]
-      ],
-      see: ["rsd", "cab", "glc"]
+      specProse: {
+        title: "Why the spaces stay apart",
+        body: "Every note about a file is a different kind of thinking, and mixing them leads to wrong conclusions. IO holds what's true and connected, like when a thing was made. AB holds suspicions and considerations for later. DX holds the developer layer: set rules and codes for the thing. CU holds tags and relational mapping. Keeping them apart lets people and agents identify the provenance of each thought."
+      },
+      see: ["cab"]
     }
   };
 
-  function callouts(rows) {
-    return '<div class="case-grid is-flag">' + rows.map(function (row) {
+  function callouts(rows, stack) {
+    return '<div class="case-grid' + (stack ? '' : ' is-flag') + '">' + rows.map(function (row) {
       return '<section class="callout"><h4>' + esc(row[0]) + '</h4><p>' + esc(row[1]) + '</p></section>';
     }).join("") + '</div>';
   }
@@ -292,12 +287,16 @@
         return '<figure class="dex-media"><img src="' + f[0] + '" alt="' + esc(f[1]) + '"><figcaption>' + esc(f[1]) + '</figcaption></figure>';
       }).join("") + '</div>';
     }
-    var tabs = [["brf", "BRF"], ["log", "LOG"], ["spc", "SPC"], ["ba", "B/A"]];
+    var tabs = [["brf", "BRF"]];
+    if (file.log && file.log.length) tabs.push(["log", "LOG"]);
+    tabs.push(["spc", "SPC"], ["ba", "B/A"]);
     if (file && file.run) tabs.push(["run", "RUN"]);
     var panels = {
-      brf: '<h4>The brief</h4>' + checkLines(file && file.checks) + callouts(file.beats) + seeHtml(file.see),
-      log: '<h4>Decision log</h4><p class="board-intro">Only decisions a source supports. No date is filled in unless she wrote one.</p>' + logHtml(file.log),
-      spc: '<h4>What is known</h4>' + callouts(file.spec),
+      brf: '<h4>The brief</h4>' + checkLines(file && file.checks) + callouts(file.beats, file.stack) + seeHtml(file.see),
+      log: '<h4>Decision log</h4><p class="board-intro">Only decisions a source supports. No date is filled in unless she wrote one.</p>' + logHtml(file.log || []),
+      spc: file.specProse
+        ? '<h4>' + esc(file.specProse.title) + '</h4><p class="fact">' + esc(file.specProse.body) + '</p>'
+        : '<h4>What is known</h4>' + callouts(file.spec),
       ba: '<h4>Before / after</h4>' +
         '<div class="ba"><article><p class="kicker">Before</p><p>' + esc(w.before) + '</p></article><article><p class="kicker">After</p><p>' + esc(w.after) + '</p></article></div>' +
         figs,
