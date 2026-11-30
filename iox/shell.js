@@ -1,6 +1,5 @@
 /* IOX OS shell. Windows, deep links, taskbar, skin menu.
-   Resume facts are quoted from Dani's resume. Anything she still has to
-   write is labeled SAMPLE in the markup. */
+   Resume sentences are hers. A line that still needs her say is marked [check]. */
 (function () {
   var ICON = {
     min: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
@@ -40,8 +39,8 @@
       before: "Lineage intact.",
       after: "Tampered. One edited line breaks the chain, and every later version and fork is flagged.",
       figs: [
-        ["../img/dxe-intact.png", "Lineage intact. Figure already on this site."],
-        ["../img/dxe-tampered.png", "Tampered lineage. Figure already on this site."]
+        ["../img/dxe-intact.png", "Lineage intact. Every version and the fork marked OK."],
+        ["../img/dxe-tampered.png", "One edited line breaks the chain, and every later version and fork is flagged."]
       ]
     },
     {
@@ -50,10 +49,10 @@
       before: "A long chat log.",
       after: "Titled, deep-tagged, value-rated fragments, kept in order.",
       figs: [
-        ["../img/glass-compost-overview.png", "Conversation overview. Figure already on this site."],
-        ["../img/glass-compost-fragments.png", "Individual fragments. Figure already on this site."],
-        ["../img/glass-compost-search.png", "Search in context. Figure already on this site."],
-        ["../img/glass-compost-report.png", "A report with sources. Figure already on this site."]
+        ["../img/glass-compost-overview.png", "A long conversation organized into titled sections, with the original messages kept in order."],
+        ["../img/glass-compost-fragments.png", "A message split into addressable fragments, with the surrounding exchange still visible."],
+        ["../img/glass-compost-search.png", "Search results expanded to show neighboring turns, including messages without the search term."],
+        ["../img/glass-compost-report.png", "A report collects source chip references and traces a topic across conversations."]
       ]
     },
     {
@@ -140,75 +139,223 @@
       '</header>';
   }
 
-  function sampleBlock(html) {
-    return '<div class="sample-block"><span class="dex-stamp">SAMPLE</span>' + html + '</div>';
+  /* Case-file copy. Resume sentences and public-page sentences are quoted.
+     The longer cards (RSD, GCP, ENV) stay the essays. These files do not
+     restate them. The approved draft at case-drafts-2026-11-25.md was not
+     on this machine, so Rosedoc does not pretend to be that draft. */
+  var CASE_FILES = {
+    art: {
+      checks: ["The resume states the result and that she designed and owned the pipeline. It does not describe the steps inside it. This file does not invent them."],
+      beats: [
+        ["The usual way", "A slot studio ships a game, then the next one, each with its own art job. The pace in the resume, before the pipeline, is one game every six months."],
+        ["What was stuck", "One game every six months. The resume does not add a second cause."],
+        ["Her version", "She designed and owned the production pipeline. The same resume line is what credits that pipeline for the new pace."],
+        ["What it shows", "An art lead who can specify the line the studio runs, not only approve frames. The engine spec and the two games from unused assets are the other two files on this desk."]
+      ],
+      log: [
+        ["Resume", "Design and own the production pipeline. That is the decision the resume names. Nothing else in the sources says what was tried first."]
+      ],
+      spec: [
+        ["For", "A production line the studio can run, for the marketing art and the games behind it."],
+        ["Known result", "One game every six months became 32 games a year."],
+        ["Not in the sources", "The stages, the handoff, and what the pipeline refuses."]
+      ],
+      see: ["rsp", "tbk", "hma"]
+    },
+    rsp: {
+      checks: ["The spec document is not in this repo. Around 2020 is her wording for the year, not a dated decision log."],
+      beats: [
+        ["The usual way", "A mobile game and a desktop game are two codebases. Each layout is built again."],
+        ["What was stuck", "Separate mobile and desktop codebases. One design could not scale down to a mini mode because the small screen was a different product."],
+        ["Her version", "Around 2020 she wrote the full product spec for a new responsive game engine and owned it through delivery. One design replaced the two codebases, scaling from desktop down to a mini mode."],
+        ["What it shows", "After years of backporting, nearly all of Betsoft’s games run on it. The spec is the part she is claiming, and she stayed through delivery."]
+      ],
+      log: [
+        ["Around 2020", "Write the full product spec and own it through delivery. One design replaces the separate mobile and desktop codebases."],
+        ["Her words", "After years of backporting, nearly all of Betsoft’s games now run on it. The sources do not list the backport steps."]
+      ],
+      spec: [
+        ["For", "One design, from a desktop layout down to a mini mode."],
+        ["Replaces", "Separate mobile and desktop codebases."],
+        ["Known result", "Nearly all of Betsoft’s games run on it, after years of backporting."]
+      ],
+      see: ["art", "tbk", "hma"]
+    },
+    tbk: {
+      checks: ["The resume says both became top performers. It does not say what that was measured by, and it does not say what else was tried."],
+      beats: [
+        ["The usual way", "A failing roadmap is answered with new production: new concepts, new art, a new slot on the calendar."],
+        ["What was stuck", "The roadmap was failing. Assets the studio had already made were sitting unused."],
+        ["Her version", "Build Take the Bank and Coins of Ra from those unused assets, instead of waiting on a new pipeline of original work."],
+        ["What it shows", "Both became top performers. The useful move was seeing finished material as a game, not as leftover."]
+      ],
+      log: [
+        ["Resume", "When the roadmap was failing, build Take the Bank and Coins of Ra from unused assets. The sources name that decision and the result. They do not name alternatives."]
+      ],
+      spec: [
+        ["For", "A roadmap that was failing, using assets already in the building."],
+        ["Titles", "Take the Bank and Coins of Ra."],
+        ["Known result", "Both became top performers."]
+      ],
+      see: ["art", "rsp", "hma"]
+    },
+    dxe: {
+      beats: [
+        ["The usual way", "A shared file has a history if the host keeps one. A download breaks it. A remix is a new file that says, in a caption, what it came from."],
+        ["What was stuck", "Her note: models lose track of who introduced an idea and hand it back. “Authorship has to be tracked, not reconstructed.”"],
+        ["Her version", "A signed container that carries the content with its history: who wrote each version, who forked it, and whether anything was changed after the fact. Her line for why: “DXE is my answer to it: authorship that travels with the content, so no one has to argue about who said what.”"],
+        ["What it shows", "The figures on this file. Lineage intact, or one edited line and every later version and fork flagged. The longer card is the same idea. This file is the short case, with the pictures."]
+      ],
+      log: [
+        ["Resume", "A passing 49-test suite covering writing and sealing."],
+        ["Her note", "One edited line breaks the chain, and every later version and fork is flagged."]
+      ],
+      spec: [
+        ["For", "Shared and remixed content that still knows its authors after it leaves the host."],
+        ["Carries", "Who wrote each version, who forked it, and whether anything changed after the fact."],
+        ["Known result", "49 tests, passing, covering writing and sealing."]
+      ],
+      run: '<p>The desk app does not boot on this site. Her note, and these two figures, are already published.</p><p class="card-site"><a class="dex-btn" href="../anthropic.html">For the Anthropic team</a></p>',
+      see: ["env", "glc", "rdm"]
+    },
+    glc: {
+      beats: [
+        ["The usual way", "A long chat is an archive. Search returns every time a phrase appeared. An old conclusion and the correction sit side by side."],
+        ["What was stuck", "Her page: “A chat mountain cannot be processed by skimming.” Her note on the behavior: agents trusted an old README over a direct instruction, and memory notes of in-the-moment inference compounded."],
+        ["Her version", "Cut the log by hand into titled, deep-tagged, value-rated fragments, and keep the order so a newer belief supersedes an older one. On her page a scene pass may propose a cut. You accept, edit, or reject. Nothing auto-accepts."],
+        ["What it shows", "The four figures: sections kept in order, a message split with the exchange still visible, search that opens the neighboring turns, and a report that cites the fragments. The longer card is the same idea."]
+      ],
+      log: [
+        ["Her page", "Nothing auto-accepts. The document is what you lock."],
+        ["Her page", "A scene pass may propose a cut. You accept, edit, or reject."],
+        ["Her page", "Yard is archive. Cuts write to the bench. Do not process by deleting the mountain."]
+      ],
+      spec: [
+        ["For", "A long chat log that still has to be worked, not only stored."],
+        ["Cut", "Titled, deep-tagged, value-rated fragments. Order is kept so a newer belief can supersede an older one."],
+        ["Refuses", "Auto-accept. Deleting the mountain in order to process it."]
+      ],
+      run: '<p>The public page is her write-up of the cut room. It does not boot the desk app. The figures are on the Before / after tab.</p><p class="card-site"><a class="dex-btn" href="../work/glass-compost.html">Glass Compost page</a></p>',
+      see: ["gcp", "dxe", "rdm"]
+    },
+    rdm: {
+      checks: ["The approved draft file case-drafts-2026-11-25.md was not on this machine. It is the four-beat she already liked (Standard, What I wanted, First version, Rosedoc) and the Cabinets see-also. This file does not invent that wording. The longer card is a separate draft of the folder shape, and it is marked there."],
+      beats: [
+        ["The usual way", "Her note: agents made too many jumps across metadata stored in separate folders and missed data."],
+        ["What was stuck", "Scattered metadata. The page was in one place. The notes about the page were in another. A jump between them dropped the data."],
+        ["Her version", "“I built RoseDoc, a bundle format that keeps metadata with the document.” The resume line is the same claim: a bundle format, like docx, that keeps metadata with the document."],
+        ["What it shows", "The unit an agent is asked to use can be one object. Copy it and the metadata comes too. Cabinets are the views on that object. The longer card is linked below, not rewritten here."]
+      ],
+      log: [
+        ["Her note", "Build RoseDoc so metadata stays with the document, after agents missed data stored in separate folders. The sources do not record an earlier format that was kept or dropped."]
+      ],
+      spec: [
+        ["For", "A document and the metadata about it, kept together the way a docx is one file."],
+        ["Known", "That is the whole public claim. The folder names are not restated here."],
+        ["See", "The Rosedoc card for the longer draft. Cabinets and DATBOX for the views."]
+      ],
+      see: ["rsd", "cab", "glc"]
+    }
+  };
+
+  function callouts(rows) {
+    return '<div class="case-grid is-flag">' + rows.map(function (row) {
+      return '<section class="callout"><h4>' + esc(row[0]) + '</h4><p>' + esc(row[1]) + '</p></section>';
+    }).join("") + '</div>';
+  }
+
+  function checkLines(lines) {
+    return (lines || []).map(function (line) {
+      return '<p class="check-line"><span class="check">[check]</span> ' + esc(line) + '</p>';
+    }).join("");
+  }
+
+  function logHtml(items) {
+    return '<ol class="log">' + items.map(function (item) {
+      return '<li><span class="when">' + esc(item[0]) + '</span><span>' + esc(item[1]) + '</span></li>';
+    }).join("") + '</ol>';
+  }
+
+  function seeHtml(ids) {
+    var see = (ids || []).map(function (id) { return byId[id]; }).filter(Boolean);
+    if (!see.length) return "";
+    return '<p class="see-row"><span class="kicker">See also</span> ' + see.map(function (w) {
+      return '<button type="button" class="linkish" data-open="' + w.id + '">' + esc(w.code) + ' · ' + esc(w.title) + '</button>';
+    }).join(" ") + '</p>';
   }
 
   function caseBody(w) {
+    var file = CASE_FILES[w.id];
     var figs = "";
     if (w.figs) {
       figs = '<div class="figs">' + w.figs.map(function (f) {
-        return '<figure class="dex-media"><img src="' + f[0] + '" alt="' + f[1] + '"><figcaption>' + f[1] + '</figcaption></figure>';
+        return '<figure class="dex-media"><img src="' + f[0] + '" alt="' + esc(f[1]) + '"><figcaption>' + esc(f[1]) + '</figcaption></figure>';
       }).join("") + '</div>';
     }
-    var tabs = [
-      ["brf", "BRF"],
-      ["log", "LOG"],
-      ["spc", "SPC"],
-      ["ba", "B/A"],
-      ["run", "RUN"]
-    ];
+    var tabs = [["brf", "BRF"], ["log", "LOG"], ["spc", "SPC"], ["ba", "B/A"]];
+    if (file && file.run) tabs.push(["run", "RUN"]);
+    var panels = {
+      brf: '<h4>The brief</h4>' + checkLines(file && file.checks) + callouts(file.beats) + seeHtml(file.see),
+      log: '<h4>Decision log</h4><p class="board-intro">Only decisions a source supports. No date is filled in unless she wrote one.</p>' + logHtml(file.log),
+      spc: '<h4>What is known</h4>' + callouts(file.spec),
+      ba: '<h4>Before / after</h4>' +
+        '<div class="ba"><article><p class="kicker">Before</p><p>' + esc(w.before) + '</p></article><article><p class="kicker">After</p><p>' + esc(w.after) + '</p></article></div>' +
+        figs,
+      run: file && file.run ? '<h4>Run</h4>' + file.run : ''
+    };
     return '' +
-      '<div class="case-head"><div><p class="kicker">Case file</p><h3>' + w.title + '</h3></div></div>' +
-      '<p class="kicker">From the resume</p><p class="fact">' + w.fact + '</p>' +
+      '<div class="case-head"><div><p class="kicker">Case file</p><h3>' + esc(w.title) + '</h3></div></div>' +
+      '<p class="kicker">From the resume</p><p class="fact">' + esc(w.fact) + '</p>' +
       '<div class="case-tabs" role="tablist">' + tabs.map(function (t, i) {
         return '<button type="button" role="tab" data-casetab="' + t[0] + '" aria-selected="' + (i === 0 ? "true" : "false") + '">' + t[1] + '</button>';
       }).join("") + '</div>' +
-      '<div class="case-panel" role="tabpanel" data-panel="brf">' +
-        '<h4>The problem</h4>' +
-        sampleBlock('<p>SAMPLE. The brief goes here: who it was for, what was stuck, and what had to change. This sentence is a placeholder.</p>') +
-      '</div>' +
-      '<div class="case-panel" role="tabpanel" data-panel="log" hidden>' +
-        '<h4>Decision log</h4>' +
-        sampleBlock('<ol class="log"><li><span class="when">DATE</span><span>SAMPLE. A decision, in her words.</span></li><li><span class="when">DATE</span><span>SAMPLE. What was tried, and what was kept.</span></li><li><span class="when">DATE</span><span>SAMPLE. What changed after that.</span></li></ol>') +
-      '</div>' +
-      '<div class="case-panel" role="tabpanel" data-panel="spc" hidden>' +
-        '<h4>Spec</h4>' +
-        sampleBlock('<pre class="spec">SPEC   SAMPLE\nname:\n  ' + w.title + '\nintent:\n  [ she writes what the work is for ]\nout:\n  [ what it refuses ]\ndone:\n  [ how you can tell ]</pre>') +
-      '</div>' +
-      '<div class="case-panel" role="tabpanel" data-panel="ba" hidden>' +
-        '<h4>Before / after</h4>' +
-        '<div class="ba"><article><p class="kicker">Before</p><p>' + w.before + '</p></article><article><p class="kicker">After</p><p>' + w.after + '</p></article></div>' +
-        figs +
-        sampleBlock('<p>SAMPLE. Room for a comparison she still wants to show. Nothing in this block is a result.</p>') +
-      '</div>' +
-      '<div class="case-panel" role="tabpanel" data-panel="run" hidden>' +
-        '<h4>Run</h4>' +
-        sampleBlock('<div class="run-slot"><p>SAMPLE. Her local Python ROMs cannot run on GitHub Pages. This slot is for a be.imported.to link, or an embedded recording, once she has one.</p><label>Link to be<input class="dex-field" type="text" readonly value="" placeholder="https://be.imported.to/…"></label></div>') +
-      '</div>';
+      tabs.map(function (t, i) {
+        return '<div class="case-panel" role="tabpanel" data-panel="' + t[0] + '"' + (i ? ' hidden' : '') + '>' + panels[t[0]] + '</div>';
+      }).join("");
   }
 
   function boardBody() {
     var cards = [
-      { issue: "context rot", change: "scoped individual agents", rom: "", romId: "" },
-      { issue: "scattered metadata", change: "RoseDoc", rom: "RDM", romId: "rdm" },
-      { issue: "stale memory", change: "Glass Compost", rom: "GLC", romId: "glc" },
-      { issue: "spec drift", change: "specs that carry intent", rom: "", romId: "" }
+      {
+        issue: "context rot",
+        change: "scoped individual agents",
+        rom: "No separate file. The change is how the agents are scoped.",
+        write: "A sprawling, contradictory working environment degraded the agents’ work. I scoped my dev agent to the codebase only, with no access to documentation, had it migrate and rename old pieces so the work became its own, and moved to individuated agents that each return to one narrow lane."
+      },
+      {
+        issue: "scattered metadata",
+        change: "RoseDoc",
+        romId: "rdm",
+        rom: "RDM",
+        write: "Agents made too many jumps across metadata stored in separate folders and missed data. I built RoseDoc, a bundle format that keeps metadata with the document."
+      },
+      {
+        issue: "stale memory",
+        change: "Glass Compost",
+        romId: "glc",
+        rom: "GLC",
+        write: "Agents trusted an old README over my direct instruction and wrote memory notes of in-the-moment inference that compounded. Glass Compost tracks order so newer beliefs supersede older ones, and I’m working on data organization for cleaner long-term recall and for tracking how decisions change over time."
+      },
+      {
+        issue: "spec drift",
+        change: "specs that carry intent",
+        rom: "No separate file. The spec is the carrier.",
+        write: "Stated architectural principles were quietly overwritten despite long upfront context: composable pieces collapsed into one hard-styled object, deliberate unconventional code was read as error, and meaning dropped between the conversational model and the one executing the work. I treat the spec as the carrier of intent, written for a team that doesn’t ask questions, and keep each agent close to the code it owns."
+      }
     ];
     return '' +
       '<p class="kicker">Model behavior</p>' +
       '<h3 class="who-name" style="font-size:28px">What she changed</h3>' +
-      '<p class="board-intro">Four pairings from the resume. The lines under each pairing are SAMPLE until she replaces them. The full notes are in the <a href="text.html">text resume</a>.</p>' +
+      '<p class="board-intro">Four pairings. The paragraph under each one is her note from the <a href="text.html">text resume</a>, copied as she wrote it.</p>' +
       '<div class="board">' + cards.map(function (c) {
         var rom = c.romId
-          ? '<button type="button" class="linkish" data-open="' + c.romId + '">' + c.rom + ' · ' + c.change + '</button>'
-          : '<span>No ROM named for this pairing</span>';
+          ? '<button type="button" class="linkish" data-open="' + c.romId + '">' + esc(c.rom) + ' · ' + esc(c.change) + '</button>'
+          : '<span>' + esc(c.rom) + '</span>';
         return '<article class="card">' +
-          '<span class="dex-stamp">SAMPLE</span>' +
-          '<div class="row"><span class="k">Issue</span><span class="v">' + c.issue + '</span></div>' +
-          '<div class="row"><span class="k">Changed</span><span class="v">' + c.change + '</span></div>' +
-          '<div class="row"><span class="k">ROM</span><span class="v">' + rom + '</span></div>' +
-          '<p class="sample-copy">SAMPLE. The write-up of this observation goes here.</p>' +
+          '<div class="row"><span class="k">Issue</span><span class="v">' + esc(c.issue) + '</span></div>' +
+          '<div class="row"><span class="k">Changed</span><span class="v">' + esc(c.change) + '</span></div>' +
+          '<div class="row"><span class="k">Where</span><span class="v">' + rom + '</span></div>' +
+          '<p class="write">' + esc(c.write) + '</p>' +
         '</article>';
       }).join("") + '</div>';
   }
@@ -254,6 +401,11 @@
           '<span class="role"><b>Product PM Lead</b> · before 2019</span>' +
         '</div>' +
         '<p class="earlier">Earlier: banner design, art direction, game design, product management, product lead</p>' +
+        '<div class="open-row"><p class="kicker">Case files</p><p>The resume list below is unchanged. These three lines are the files.</p><p class="see-row">' +
+          '<button type="button" class="linkish" data-open="art">ART · Art pipeline</button>' +
+          '<button type="button" class="linkish" data-open="rsp">RSP · Responsive engine</button>' +
+          '<button type="button" class="linkish" data-open="tbk">TBK · Take the Bank</button>' +
+        '</p></div>' +
         '<ul>' +
           '<li><b>Scaled production from one game every six months to 32 games a year</b> by designing and owning the production pipeline. <button type="button" class="linkish" data-open="art">ART</button></li>' +
           '<li><b>Saved a failing roadmap</b> by building Take the Bank and Coins of Ra from unused assets. Both became top performers. <button type="button" class="linkish" data-open="tbk">TBK</button></li>' +
@@ -267,7 +419,25 @@
     if (id === "blt") {
       return '' +
         '<div class="prose"><p class="field-note">March 2026–present · self-taught</p>' +
-        '<h3>Built and tested work</h3><ul>' +
+        '<h3>Built and tested work</h3>' +
+        '<div class="open-row"><p class="kicker">Open the work</p><p>The list below stays as written. These open the case files and the longer cards.</p>' +
+          '<p class="see-row"><span class="kicker">Files</span> ' +
+            '<button type="button" class="linkish" data-open="dxe">DXE</button>' +
+            '<button type="button" class="linkish" data-open="glc">GLC</button>' +
+            '<button type="button" class="linkish" data-open="rdm">RDM</button>' +
+            '<button type="button" class="linkish" data-open="pgo">PGO</button>' +
+          '</p>' +
+          '<p class="see-row"><span class="kicker">Cards</span> ' +
+            '<button type="button" class="linkish" data-open="rom">ROM</button>' +
+            '<button type="button" class="linkish" data-open="env">ENV</button>' +
+            '<button type="button" class="linkish" data-open="rsd">RSD</button>' +
+            '<button type="button" class="linkish" data-open="gcp">GCP</button>' +
+            '<button type="button" class="linkish" data-open="cab">CAB</button>' +
+            '<button type="button" class="linkish" data-open="fnd">FND</button>' +
+            '<button type="button" class="linkish" data-open="gtd">GTD</button>' +
+            '<button type="button" class="linkish" data-open="med">MED</button>' +
+            '<button type="button" class="linkish" data-open="cse">All cases</button>' +
+          '</p></div><ul>' +
           '<li><b>ROM operating system:</b> about 20 working apps in about eight months. Each runs its own Python server and works alone, as a website, or inside a full-screen surface with inter-app APIs (file cabinet, IDE, word processor, search). A super search reads metadata across every app. <a href="../index.html">Portfolio</a></li>' +
           '<li><b>DXE Data Exchange Envelope:</b> a provenance-aware container for shared and remixed content, with a passing 49-test suite covering writing and sealing. <button type="button" class="linkish" data-open="dxe">Open DXE</button></li>' +
           '<li><b>RoseDoc:</b> a bundle format, like docx, that keeps metadata with the document. <button type="button" class="linkish" data-open="rdm">Open RDM</button></li>' +
@@ -328,7 +498,7 @@
       }).join("") + '</div>' +
       '<p class="board-intro">' + esc(lens.blurb) + ' A shared link such as #dxe still opens that file directly.</p>' +
       '<div class="case-shelf">' + carts.map(cartHTML).join("") + '</div>' +
-      '<p class="sample-row"><span class="kicker">Earlier sample files</span> ' + samples.map(function (w) {
+      '<p class="sample-row"><span class="kicker">Case files</span> ' + samples.map(function (w) {
         return '<button type="button" class="linkish" data-open="' + w.id + '">' + esc(w.code) + '</button>';
       }).join(" ") + '</p>';
   }

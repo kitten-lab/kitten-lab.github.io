@@ -204,7 +204,7 @@
       quoteFrom: "Resume, in this shell",
       usual: "The page is a file. The tags are in a database. The notes about the page are in another tool. Search finds whichever copy it was pointed at.",
       bother: "Split metadata is how a rename loses the notes, and how two cabinets disagree about the same page. An agent asked to “use the document” does not know which of the copies is the document.",
-      version: "A rosedoc is a folder. One file is the page. Another is identity. Others hold the cabinet metadata and the notes, under fixed names, so a search can find every note without guessing. A bin is a folder of those documents plus a small file that says what the folder accepts and how to show it. A host that does not understand the extra file still sees ordinary documents. The public sample file on this desk is RDM. This card is the longer draft of the same idea.",
+      version: "A rosedoc is a folder. One file is the page. Another is identity. Others hold the cabinet metadata and the notes, under fixed names, so a search can find every note without guessing. A bin is a folder of those documents plus a small file that says what the folder accepts and how to show it. A host that does not understand the extra file still sees ordinary documents. The case file on this desk is RDM. This card is the longer draft of the same idea.",
       shows: "The unit of work can travel. Copy the folder and you copied the page, the tags, and the notes. That is what makes a network of small apps possible.",
       see: ["rdm", "cab", "gcp", "bab"]
     },
@@ -229,7 +229,7 @@
       quoteFrom: "Resume, in this shell",
       usual: "A chat log is an archive. Search finds every time a phrase appeared. Old conclusions and new conclusions are the same kind of hit. A summary written later does not know which lines it replaced.",
       bother: "Models treat the whole log as still true. People do too, when the log is long enough. The failure mode is not forgetting. It is remembering a discarded idea with the same weight as the correction.",
-      version: "Compost cuts the log by hand into pieces you can title and tag, and it keeps their order. The public page calls it a room for working with chat logs. The pictures on this site show a conversation broken into sections, a message split into fragments with the exchange still visible, search that can open the neighboring turns, and a report that cites the fragments. The sample file GLC is the shorter case. This card is the idea those pictures are for.",
+      version: "Compost cuts the log by hand into pieces you can title and tag, and it keeps their order. The public page calls it a room for working with chat logs. The pictures on this site show a conversation broken into sections, a message split into fragments with the exchange still visible, search that can open the neighboring turns, and a report that cites the fragments. The case file GLC holds the figures. This card is the idea those pictures are for.",
       shows: "Memory systems need supersession, not only storage. That is a product requirement for any tool that keeps a long collaboration with a model.",
       see: ["glc", "rsd", "frg"],
       site: { href: "../work/glass-compost.html", label: "Glass Compost page" }
@@ -242,7 +242,7 @@
       quoteFrom: "Resume, in this shell",
       usual: "A shared file has a history if the host feels like keeping one. A download breaks the history. A remix is a new file that claims, in a caption, to be based on the old one.",
       bother: "When the history is optional, authorship becomes an argument. The person who touched the file last is treated as the author. Forks cannot be checked. A sealed thing and a quietly edited thing look the same.",
-      version: "DXE keeps the content and the lineage together. The pictures already on this site show a file whose chain is intact, and a file where one edited line breaks the chain so later versions and the fork are flagged. The suite mentioned in the resume covers writing and sealing. The sample window DXE is the short case, with the figures. This card is why those figures are the product.",
+      version: "DXE keeps the content and the lineage together. The pictures already on this site show a file whose chain is intact, and a file where one edited line breaks the chain so later versions and the fork are flagged. The suite mentioned in the resume covers writing and sealing. The case file DXE is the short case, with the figures. This card is why those figures are the product.",
       shows: "Remix culture inside a studio, templates, skins, narrative forks, needs a way to see tampering without a meeting. The envelope is that way.",
       see: ["dxe", "che", "rsd"],
       site: { href: "../anthropic.html", label: "The note that already shows the DXE figures" }
