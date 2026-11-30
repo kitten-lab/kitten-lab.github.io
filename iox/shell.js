@@ -96,6 +96,24 @@
     w.shell = w.group === "case" ? "julie" : "classicboi";
   });
 
+  (window.IOX_CARDS || []).forEach(function (c) {
+    WINS.push({
+      id: c.id,
+      code: c.code,
+      name: c.title,
+      tab: c.tab,
+      title: c.title,
+      group: "card",
+      kind: "card",
+      stamp: "CASE",
+      slot: "none",
+      color: c.color,
+      plate: c.plate,
+      shell: "julie",
+      card: c
+    });
+  });
+
   var byId = {};
   WINS.forEach(function (w) { byId[w.id] = w; });
 
@@ -282,16 +300,74 @@
       '</button>';
   }
 
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function activeLens() {
+    var lenses = window.IOX_LENSES || [];
+    var id = "creative";
+    try { id = sessionStorage.getItem("iox-lens") || "creative"; } catch (e) {}
+    for (var i = 0; i < lenses.length; i++) if (lenses[i].id === id) return lenses[i];
+    return lenses[0] || { id: "creative", name: "Creative", blurb: "", cards: [] };
+  }
+
   function launcherBody() {
-    var cases = WINS.filter(function (w) { return w.group === "case"; });
+    var lens = activeLens();
+    var lenses = window.IOX_LENSES || [];
+    var carts = (lens.cards || []).map(function (id) { return byId[id]; }).filter(Boolean);
+    var samples = ["art", "rsp", "tbk", "dxe", "glc", "rdm"].map(function (id) { return byId[id]; }).filter(Boolean);
     return '<p class="kicker">Launcher</p>' +
       '<h3 class="who-name" style="font-size:28px">Case studies</h3>' +
-      '<p class="board-intro">Pick a file. Lines marked SAMPLE are still to be written. A shared link such as #dxe opens that file directly.</p>' +
-      '<div class="case-shelf">' + cases.map(cartHTML).join("") + '</div>';
+      '<div class="lens-bar" role="tablist" aria-label="Portfolio lenses">' + lenses.map(function (item) {
+        return '<button type="button" role="tab" data-lens="' + esc(item.id) + '" aria-selected="' + (item.id === lens.id ? "true" : "false") + '">' + esc(item.name) + '</button>';
+      }).join("") + '</div>' +
+      '<p class="board-intro">' + esc(lens.blurb) + ' A shared link such as #dxe still opens that file directly.</p>' +
+      '<div class="case-shelf">' + carts.map(cartHTML).join("") + '</div>' +
+      '<p class="sample-row"><span class="kicker">Earlier sample files</span> ' + samples.map(function (w) {
+        return '<button type="button" class="linkish" data-open="' + w.id + '">' + esc(w.code) + '</button>';
+      }).join(" ") + '</p>';
+  }
+
+  function cardBody(c) {
+    var checks = (c.checks || []).map(function (line) {
+      return '<p class="check-line"><span class="check">[check]</span> ' + esc(line) + '</p>';
+    }).join("");
+    var quote = c.quote
+      ? '<blockquote class="pull"><p>' + esc(c.quote) + '</p>' +
+        (c.quoteFrom ? '<cite>' + esc(c.quoteFrom) + '</cite>' : '') + '</blockquote>'
+      : '';
+    var parts = [
+      ["The usual way", c.usual],
+      ["What bothered her", c.bother],
+      ["Her version", c.version],
+      ["What it shows", c.shows]
+    ];
+    var grid = '<div class="case-grid' + (c.flagship ? ' is-flag' : '') + '">' + parts.map(function (p) {
+      return '<section class="callout"><h4>' + p[0] + '</h4><p>' + esc(p[1]) + '</p></section>';
+    }).join("") + '</div>';
+    var see = (c.see || []).map(function (id) { return byId[id]; }).filter(Boolean);
+    var seeHtml = see.length
+      ? '<p class="see-row"><span class="kicker">See also</span> ' + see.map(function (w) {
+          return '<button type="button" class="linkish" data-open="' + w.id + '">' + esc(w.code) + ' · ' + esc(w.title) + '</button>';
+        }).join(" ") + '</p>'
+      : '';
+    var site = c.site
+      ? '<p class="card-site"><a class="dex-btn" href="' + esc(c.site.href) + '">' + esc(c.site.label) + '</a></p>'
+      : '';
+    return '<p class="kicker">' + (c.flagship ? 'Flagship' : 'Case') + '</p>' +
+      '<h3 class="card-title">' + esc(c.title) + '</h3>' +
+      '<p class="lede">' + esc(c.lede) + '</p>' +
+      checks + quote + grid + seeHtml + site;
   }
 
   function paneFor(w) {
     if (w.kind === "case") return caseBody(w);
+    if (w.kind === "card") return cardBody(w.card);
     if (w.kind === "board") return boardBody();
     if (w.kind === "world") return worldBody(w);
     if (w.kind === "launcher") return launcherBody();
@@ -564,6 +640,13 @@
     if (skinBtn) {
       applySkin(skinBtn.getAttribute("data-skin"), skinBtn.getAttribute("data-tint") || "", true);
       closeMenus();
+      return;
+    }
+    var lensBtn = e.target.closest("[data-lens]");
+    if (lensBtn) {
+      try { sessionStorage.setItem("iox-lens", lensBtn.getAttribute("data-lens")); } catch (err) {}
+      var csePane = document.querySelector('#win-cse .pane');
+      if (csePane) csePane.innerHTML = launcherBody();
       return;
     }
     var tabBtn = e.target.closest("[data-casetab]");

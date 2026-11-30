@@ -86,7 +86,9 @@ button { cursor: pointer; }
   display: none;
   flex-direction: column;
   width: min(560px, calc(100% - 300px));
-  max-height: calc(100% - 16px);
+  /* Cascade tops out at 72px. Leave that plus a margin so the frame
+     stays inside the desk instead of running under the taskbar. */
+  max-height: calc(100% - 96px);
   background: var(--dex-role-app);
   background-image: var(--dex-role-app-image);
   color: var(--dex-role-app-ink);
@@ -96,8 +98,9 @@ button { cursor: pointer; }
   overflow: hidden;
 }
 :root[data-dsc-skin] .os .dex-shell-tape { top: 2px; }
-.win[data-kind="case"] { width: min(680px, calc(100% - 40px)); }
-.win[data-kind="launcher"] { width: min(740px, calc(100% - 36px)); }
+.win[data-kind="case"] { width: min(680px, calc(100% - 300px)); }
+.win[data-kind="card"] { width: min(720px, calc(100% - 300px)); }
+.win[data-kind="launcher"] { width: min(740px, calc(100% - 300px)); }
 .win[data-kind="board"] { width: min(740px, calc(100% - 40px)); }
 .win[data-kind="world"] {
   width: min(920px, calc(100% - 28px));
@@ -457,7 +460,65 @@ button.linkish {
   justify-items: center;
   margin-top: 8px;
 }
-.case-shelf .rl-case { --cart-w: 6.4rem; --cart-h: 7.3rem; }
+.case-shelf .rl-case { --cart-w: 6.4rem; --cart-h: 7.3rem; min-width: 0; max-width: 100%; }
+
+.lens-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+.lens-bar button {
+  padding: 6px 10px;
+  background: var(--dex-role-tab);
+  color: var(--dex-role-tab-ink);
+  border: var(--dex-role-edge-w) solid var(--dex-role-tab-edge);
+  border-radius: var(--dex-role-radius-sm);
+  box-shadow: var(--dex-role-btn-bevel);
+  font: 800 11px/1 var(--dex-role-font-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.lens-bar button[aria-selected="true"] {
+  background: var(--dex-role-tab-on);
+  color: var(--dex-role-tab-on-ink);
+  border-color: var(--dex-role-edge);
+  box-shadow: var(--dex-role-btn-bevel-in);
+}
+.sample-row, .see-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 16px 0 0; }
+.sample-row .kicker, .see-row .kicker { margin: 0; }
+.card-title { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.03em; line-height: 1.05; }
+.check-line { margin: 0 0 8px; max-width: 46em; color: var(--dex-role-mute); font-size: 13px; }
+.check {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 1px 5px;
+  border: var(--dex-role-edge-w) solid var(--dex-role-edge);
+  border-radius: var(--dex-role-radius-sm);
+  background: var(--dex-role-field);
+  color: var(--dex-role-field-ink);
+  font: 800 10px/1.4 var(--dex-role-font-label);
+  letter-spacing: 0.06em;
+  text-transform: lowercase;
+}
+.pull {
+  margin: 12px 0 16px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--dex-role-accent, var(--dex-role-link));
+  background: var(--dex-role-panel, var(--dex-role-field));
+  color: var(--dex-role-ink);
+}
+.pull p { margin: 0; font-size: 16px; line-height: 1.4; }
+.pull cite { display: block; margin-top: 6px; font-style: normal; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dex-role-mute); }
+.case-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+.case-grid.is-flag { grid-template-columns: 1fr 1fr; }
+.callout {
+  margin: 0;
+  padding: 12px 14px;
+  background: var(--dex-role-panel, var(--dex-role-field));
+  color: var(--dex-role-ink);
+  border: var(--dex-role-edge-w) solid var(--dex-role-edge);
+  border-radius: var(--dex-role-radius-sm);
+}
+.callout h4 { margin: 0 0 6px; font: 800 11px/1.2 var(--dex-role-font-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--dex-role-mute); }
+.callout p { margin: 0; }
+.card-site { margin: 14px 0 0; }
+.see-row .linkish, .sample-row .linkish { font-size: 13px; }
 
 .tools { display: flex; align-items: center; gap: 4px; flex: none; }
 .pop { position: relative; }
@@ -555,7 +616,8 @@ button.linkish {
   .win.is-open { display: none; }
   .win.is-open.is-focus:not(.is-min) { display: flex; }
   .pane { margin: 0; border-radius: 0; }
-  .moves, .ba, .board { grid-template-columns: 1fr; }
+  .moves, .ba, .board, .case-grid, .case-grid.is-flag { grid-template-columns: 1fr; }
+  .lens-bar button { padding: 8px 8px; }
   .who-name { font-size: 32px; }
   .tool-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 }
